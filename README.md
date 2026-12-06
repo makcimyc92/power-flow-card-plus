@@ -535,3 +535,17 @@ night_charge_entity: number.battery_night_charge
 Replace these example IDs with your percentage charge target entities. The labels
 are `День` and `Ночь`. Values update with Home Assistant; unavailable or missing
 values display `—`. The readout is hidden when neither entity is configured.
+
+
+A charge slider can update multiple inverter programs with a single service call.
+Use a list for the night slider and a single entity for the day slider:
+
+```yaml
+night_charge_entity:
+  - number.inverter_program_1_soc
+  - number.inverter_program_7_soc
+day_charge_entity: number.inverter_program_6_soc
+```
+
+The first entity in a list supplies the slider state and the lower-left readout.
+The chosen percentage is sent to every entity in that list when the slider is released.
