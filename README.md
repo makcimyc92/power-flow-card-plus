@@ -520,3 +520,18 @@ Here is my to-do list containing a few enhancements I am planning in adding. The
 - Improve performance [#144](https://github.com/flixlix/power-flow-card-plus/issues/144)
 
 I am still just one person working on this project and obviously have other things going on in my life, so feel free to contribute to the project. You can also feel free to create a PR with a new feature and I'll try my best to review it 😊
+
+
+### Day and night battery charge targets
+
+Set the existing slider entities at card level to also show their current charge
+setpoints in the lower-left corner of the card:
+
+```yaml
+day_charge_entity: number.battery_day_charge
+night_charge_entity: number.battery_night_charge
+```
+
+Replace these example IDs with your percentage charge target entities. The labels
+are `День` and `Ночь`. Values update with Home Assistant; unavailable or missing
+values display `—`. The readout is hidden when neither entity is configured.
